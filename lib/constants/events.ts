@@ -49,4 +49,7 @@ export const SHILOH_2026 = {
   description:
     "28th edition of Shiloh. Ministering: Bishop David Oyedepo and other anointed ministers of God. Join live on YouTube and Domi Radio.",
   icsPath: "/shiloh-2026.ics",
+  // Official Shiloh site: live stream page and event home page.
+  watchUrl: "https://shiloh2026.org/#/en/watch",
+  siteUrl: "https://shiloh2026.org/#/en/home",
 } as const;
