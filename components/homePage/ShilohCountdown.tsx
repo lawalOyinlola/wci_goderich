@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import {
   ArrowUpRightIcon,
   CalendarBlankIcon,
@@ -128,13 +128,33 @@ function splitRemaining(seconds: number) {
 const PLACEHOLDER_UNITS = ["Days", "Hrs", "Mins", "Secs"];
 
 /**
- * Countdown band pinned to the bottom of the home hero. Counts down to the
- * start of Shiloh, says it is live while it runs, and removes itself once it
- * ends.
+ * Countdown band fixed to the bottom of the viewport, so it stays in view
+ * while the page scrolls. Counts down to the start of Shiloh, says it is live
+ * while it runs, and removes itself once it ends.
+ *
+ * Render it outside any transformed ancestor (a transform turns `fixed` into
+ * `absolute`). It stacks above the navbar (z-99) and page content, and drops
+ * under modal dialogs and sheets while they lock the page scroll. It writes its height to `--countdown-ribbon-h` on <html>, so
+ * the page and the hero slide dots can keep clear of it (see globals.css).
  */
 export function ShilohCountdown({ className }: { className?: string }) {
   const now = useSyncExternalStore(subscribe, getNowSeconds, getServerNow);
   const nowMs = now === null ? null : now * 1000;
+
+  // Stable callback ref (React 19 runs the returned cleanup on unmount).
+  const measureRibbon = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(([entry]) => {
+      const height = Math.ceil(entry.borderBoxSize[0].blockSize);
+      root.style.setProperty("--countdown-ribbon-h", `${height}px`);
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--countdown-ribbon-h");
+    };
+  }, []);
 
   if (nowMs !== null && nowMs >= END_MS) return null;
 
@@ -146,11 +166,12 @@ export function ShilohCountdown({ className }: { className?: string }) {
 
   return (
     <div
+      ref={measureRibbon}
       data-slot="countdown-ribbon"
       role="region"
       aria-label={`Countdown to ${TITLE}`}
       className={cn(
-        "pointer-events-auto relative w-full overflow-hidden border-t border-white/15 bg-linear-to-r from-red-950 via-red-800 to-orange-600 text-white shadow-[0_-8px_30px_rgba(0,0,0,0.35)]",
+        "fixed inset-x-0 bottom-0 z-100 in-[[data-scroll-locked]]:z-40 overflow-hidden border-t border-white/15 bg-linear-to-r from-red-950 via-red-800 to-orange-600 text-white shadow-[0_-8px_30px_rgba(0,0,0,0.35)]",
         className,
       )}
     >
@@ -180,7 +201,10 @@ export function ShilohCountdown({ className }: { className?: string }) {
                 <span className="absolute inline-flex size-full rounded-full bg-amber-300 opacity-75 motion-safe:animate-ping" />
                 <span className="relative inline-flex size-2.5 rounded-full bg-amber-300" />
               </span>
-              {SHILOH_2026.name} is live now
+              <span className="sm:hidden">Live now</span>
+              <span className="max-sm:hidden">
+                {SHILOH_2026.name} is live now
+              </span>
             </p>
             <div className="flex items-center gap-2">
               <a
