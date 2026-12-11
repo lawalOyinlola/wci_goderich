@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Link from "next/link";
 import {
   ArrowUpRightIcon,
   CalendarBlankIcon,
@@ -183,12 +182,26 @@ export function ShilohCountdown({ className }: { className?: string }) {
               </span>
               {SHILOH_2026.name} is live now
             </p>
-            <Link
-              href="/media#live-streams"
-              className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-red-800 transition-colors hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Watch live
-            </Link>
+            <div className="flex items-center gap-2">
+              <a
+                href={SHILOH_2026.watchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-red-800 transition-colors hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Watch live
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a
+                href={SHILOH_2026.siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/60 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Learn more
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
           </div>
         ) : (
           <div
