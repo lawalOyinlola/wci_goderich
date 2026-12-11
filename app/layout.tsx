@@ -77,7 +77,14 @@ export default function RootLayout({
             <Navbar />
             <main id="main-content">{children}</main>
             <Footer />
-            <Toaster richColors />
+            <Toaster
+              richColors
+              // Keep toasts above the fixed countdown ribbon on the home page.
+              offset={{ bottom: "calc(var(--countdown-ribbon-space, 0px) + 24px)" }}
+              mobileOffset={{
+                bottom: "calc(var(--countdown-ribbon-space, 0px) + 16px)",
+              }}
+            />
           </SmoothScrollProvider>
         </ThemeProvider>
       </body>
