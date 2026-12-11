@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { HeroCarouselWrapper } from "../HeroCarouselWrapper";
-import { ShilohCountdown } from "../ShilohCountdown";
 import { CarouselItem } from "@/components/ui/carousel";
 import { Separator } from "@/components/ui/separator";
 import { AnimatedButton } from "@/components/ui/animated-button";
@@ -11,7 +10,7 @@ export default function HeroCarousel() {
   return (
     <section className="relative overflow-hidden">
       <Reveal variant="fade" className="h-full">
-      <HeroCarouselWrapper footer={<ShilohCountdown />}>
+      <HeroCarouselWrapper>
         {SLIDES.map((slide, index) => (
           <CarouselItem key={index} className="h-full p-0">
             <div className="relative h-full">
