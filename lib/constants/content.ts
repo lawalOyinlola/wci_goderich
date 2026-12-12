@@ -1,5 +1,6 @@
 import { CHURCH_INFO } from "@/lib/constants";
 import { SERVICES } from "./services";
+import { SHILOH_2026 } from "./events";
 
 const { NAME, TAGLINE } = CHURCH_INFO;
 const ADDRESS = CHURCH_INFO.CHURCH_LOCATION.address;
@@ -54,6 +55,17 @@ export const SLIDES = [
     background: "linear-gradient(135deg, #7f1d1d 0%, #ea580c 100%)",
     backgroundImage: "/images/bg-shiloh_2026.jpg",
     image: "/images/shiloh_2026.png",
+    buttons: [
+      {
+        text: "Watch Live",
+        link: SHILOH_2026.watchUrl,
+        primary: true,
+      },
+      {
+        text: "Learn More",
+        link: SHILOH_2026.siteUrl,
+      },
+    ],
   },
   {
     title: "I AM REDEEMED, A WONDER TO MY WORLD (ISAIAH 8:18)",

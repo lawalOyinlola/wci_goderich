@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import HeroCarousel from "@/components/homePage/sections/HeroCarousel";
+import { ShilohCountdown } from "@/components/homePage/ShilohCountdown";
 import Features from "@/components/homePage/sections/Features";
 import Welcome from "@/components/homePage/sections/Welcome";
 import ChurchServices from "@/components/homePage/sections/ChurchServices";
@@ -23,6 +24,9 @@ export default async function Home() {
   return (
     <>
       <HeroCarousel />
+      {/* Fixed to the viewport, so it lives outside the hero's animated
+          (transformed) wrappers. */}
+      <ShilohCountdown />
       <Features />
       <Welcome />
       <ChurchServices />

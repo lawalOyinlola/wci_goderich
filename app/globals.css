@@ -201,8 +201,15 @@
     scrollbar-width: thin;
     scrollbar-color: var(--accent) var(--background);
   }
+  /* Room for the fixed Shiloh countdown ribbon, only while it is rendered.
+     The ribbon writes its measured height to --countdown-ribbon-h; 5rem is
+     the estimate until it does. */
+  :root:has([data-slot="countdown-ribbon"]) {
+    --countdown-ribbon-space: var(--countdown-ribbon-h, 5rem);
+  }
   body {
     @apply bg-background text-foreground overflow-x-hidden font-normal;
+    padding-bottom: var(--countdown-ribbon-space, 0px);
   }
   h1 {
     @apply text-4xl font-semibold tracking-tight;

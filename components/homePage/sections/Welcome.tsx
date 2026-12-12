@@ -6,7 +6,10 @@ export default function Welcome() {
   const { ABOUT_US } = CHURCH_INFO;
 
   return (
-    <section className="bg-muted-foreground/10">
+    <section className="overflow-x-clip bg-muted-foreground/10">
+      {/* overflow-x-clip: the slide-in article starts offset to the right.
+          Unclipped, it widens the page on phones, which pushes the fixed
+          countdown ribbon partly below the screen. */}
       <div className="container max-w-500 pl-0 flex flex-col md:flex-row items-stretch gap-10">
         <Reveal
           variant="slide-right"

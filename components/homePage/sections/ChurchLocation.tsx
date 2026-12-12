@@ -37,7 +37,9 @@ export default function ChurchLocation() {
         </p>
       </Reveal>
 
-      <div className="relative">
+      {/* isolate keeps the cards' z-1000 (above Leaflet's panes) inside this
+          block, so the map never stacks over the navbar or the fixed ribbon. */}
+      <div className="relative isolate">
         <div className="h-105 sm:h-130 lg:h-170">
           {/* The floating column is 22rem wide, so shifting the pin right by
               half of it keeps the church visible beside the cards. */}

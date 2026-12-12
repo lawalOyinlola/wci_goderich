@@ -14,16 +14,11 @@ import Fade from "embla-carousel-fade";
 
 interface HeroCarouselWrapperProps {
   children: ReactNode;
-  /** Full-width band pinned under the slide dots (e.g. an event countdown). */
-  footer?: ReactNode;
 }
 
 const AUTOPLAY_DELAY_MS = 6000;
 
-export function HeroCarouselWrapper({
-  children,
-  footer,
-}: HeroCarouselWrapperProps) {
+export function HeroCarouselWrapper({ children }: HeroCarouselWrapperProps) {
   const [api, setApi] = useState<CarouselApi>();
   const [selected, setSelected] = useState(0);
   const [count, setCount] = useState(0);
@@ -92,10 +87,10 @@ export function HeroCarouselWrapper({
       <CarouselPrevious variant="default" className="carousel-btn left-4!" />
       <CarouselNext variant="default" className="carousel-btn right-4!" />
 
-      {/* Dots sit above the footer band. The footer may render nothing (a
-          finished countdown removes itself), so the dots keep their own 20px
-          gap from the bottom unless a countdown ribbon is present. */}
-      <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-3 pb-5 pointer-events-none has-[[data-slot=countdown-ribbon]]:pb-0">
+      {/* Dots keep a 20px gap from the bottom. While the fixed countdown
+          ribbon is on screen they sit 12px above it instead (globals.css sets
+          --countdown-ribbon-space only while the ribbon is rendered). */}
+      <div className="absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-3 pb-[max(1.25rem,calc(var(--countdown-ribbon-space,0px)+0.75rem))] pointer-events-none transition-[padding] duration-300">
         {count > 1 && (
           <div className="flex justify-center">
             {/* The visible track is 20px tall. Each button stays 44px tall for
@@ -127,7 +122,6 @@ export function HeroCarouselWrapper({
             </div>
           </div>
         )}
-        {footer}
       </div>
     </Carousel>
   );
