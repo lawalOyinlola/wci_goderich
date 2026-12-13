@@ -54,7 +54,7 @@ export const SLIDES = [
     description: "",
     background: "linear-gradient(135deg, #7f1d1d 0%, #ea580c 100%)",
     backgroundImage: "/images/bg-shiloh_2026.jpg",
-    image: "/images/shiloh_2026.webp",
+    image: "/images/shiloh_2026.png",
     buttons: [
       {
         text: "Watch Live",
@@ -73,7 +73,7 @@ export const SLIDES = [
     description: "",
     background: "linear-gradient(135deg, #1a1a1a 0%, #2d3436 100%)",
     backgroundImage: "/images/bg-prophetic_focus_nov_2026.jpg",
-    image: "/images/prophetic_focus_nov_2026.webp",
+    image: "/images/prophetic_focus_nov_2026.png",
   },
   // {
   //   title: "SHILOH 2025",
@@ -89,7 +89,7 @@ export const SLIDES = [
     description: "",
     background: "linear-gradient(135deg, #000428 0%, #004e92 100%)",
     backgroundImage: "/images/bg-2026_theme.jpg",
-    image: "/images/2026_theme.webp",
+    image: "/images/2026_theme.png",
     buttons: [
       {
         text: "Read More",
@@ -103,7 +103,7 @@ export const SLIDES = [
     description: "supernatural doors shall be opening to me.",
     background: "linear-gradient(135deg, #2d3436 0%, #000428 100%)",
     backgroundImage: "/images/bg-covenant_greetings_2026.jpg",
-    image: "/images/covenant_greetings_2026.webp",
+    image: "/images/covenant_greetings_2026.png",
   },
 ];
 

@@ -16,7 +16,7 @@ export default function Welcome() {
           className="md:w-1/2 relative h-[400px] md:h-auto"
         >
           <ParallaxImage
-            src="/images/church.webp"
+            src="/images/church.jpg"
             alt="WCI Goderich Church Welcome"
             className="absolute inset-0"
             sizes="(max-width: 768px) 100vw, 50vw"
