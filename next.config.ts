@@ -67,15 +67,17 @@ const nextConfig: NextConfig = {
   compress: true,
   // Don't advertise the framework in an X-Powered-By header
   poweredByHeader: false,
-  // Optimize images
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Custom loader: Cloudinary resizes remote images and local files are
+    // served pre-compressed, so nothing goes through Vercel's Image
+    // Optimization API (its quota ran out). See lib/image-loader.ts.
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
     // 75 = default for content images; 60 used for hero backgrounds that sit
     // behind a dark overlay, where the extra compression is invisible.
     qualities: [60, 75],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 3600,
     remotePatterns: [
       {
         protocol: "https",
